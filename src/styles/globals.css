@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Essonnes';
+  src: local('Times New Roman'), local('Georgia');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Parlare';
+  src: local('Helvetica Neue'), local('Arial');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-coffee;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .btn-primary {
+    @apply bg-soldier-green text-white px-6 py-3 rounded-full font-parlare font-semibold 
+           transition-all duration-300 hover:scale-105 hover:shadow-lg cursor-pointer;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl cursor-pointer;
+  }
+}
