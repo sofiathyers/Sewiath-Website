@@ -3,10 +3,15 @@ import Head from 'next/head'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { useCart } from '@/contexts/CartContext'
-import { products } from '@/data/products'
 import SearchBar from '@/components/SearchBar'
+import { getProducts } from '@/lib/getProducts'
 
-export default function Shop() {
+export async function getServerSideProps() {
+  const products = await getProducts()
+  return { props: { products } }
+}
+
+export default function Shop({ products }) {
   const { addToCart } = useCart()
   const [searchTerm, setSearchTerm] = useState('')
   
@@ -97,10 +102,9 @@ export default function Shop() {
                   whileHover={{ y: -10 }}
                   className="group"
                 >
-                  {/* La carte entière est relative pour que l'overlay couvre tout */}
                   <div className="relative bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-warm-fog/30">
 
-                    {/* Overlay gradient sur TOUTE la carte — sans flou */}
+                    {/* Overlay gradient */}
                     <div
                       className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-3xl"
                       style={{
@@ -121,7 +125,7 @@ export default function Shop() {
                           width={220}
                           height={220}
                           className="object-contain h-full w-auto drop-shadow-md"
-                          unoptimized={product.image.includes('placehold')}
+                          unoptimized
                         />
                       </motion.div>
                       {product.bestseller && (
@@ -139,7 +143,7 @@ export default function Shop() {
                       <p className="text-coffee/40 text-sm font-parlare mt-1">Crochet main</p>
                       <div className="flex items-center justify-center gap-2 mt-3">
                         <span className="text-2xl font-bold text-soldier-green">
-                          {product.price.toLocaleString()}
+                          {Number(product.price).toLocaleString('fr-FR')}
                         </span>
                         <span className="text-sm text-coffee/50">CFA</span>
                       </div>
